@@ -34,6 +34,10 @@ class RbcError(Exception):
     pass
 
 
+class NotLoggedIn(RbcError):
+    """Сессия кабинета истекла: вместо фрагмента пакета пришла обычная страница сайта."""
+
+
 TRANSIENT = (502, 503, 504, 429)
 BACKOFF = (5, 15, 30)        # 20.11.2026 15:05: разовый 504 Gateway Time-out от Qrator — к повтору проходит
 
@@ -84,9 +88,17 @@ def public_info(bank_id, timeout=20):
 
 
 class Cabinet:
-    def __init__(self, timeout=30):
+    def __init__(self, timeout=30, cookie_file=None):
+        """cookie_file — где держать сессию между прогонами: входим раз в ~сутки, а не каждые
+        5 минут (частые входы — самое «роботное» в нашем поведении, на них Qrator отвечал 429)."""
         self.timeout = timeout
-        self.jar = http.cookiejar.CookieJar()
+        self.cookie_file = cookie_file
+        self.jar = http.cookiejar.MozillaCookieJar(str(cookie_file)) if cookie_file else http.cookiejar.CookieJar()
+        if cookie_file and Path(cookie_file).exists():
+            try:
+                self.jar.load(ignore_discard=True)
+            except (OSError, http.cookiejar.LoadError):
+                pass
         self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar))
         self.op.addheaders = [("User-Agent", UA), ("X-Requested-With", "XMLHttpRequest"),
                               ("Referer", PRIVATE + "cabinet")]
@@ -107,11 +119,31 @@ class Cabinet:
         resp = self._post(BASE + "/cash/json/cash_login/", {"login": login, "passwd": pw}, retry=True)
         if not any(c.name == "cash_session" for c in self.jar):
             raise RbcError(f"вход в кабинет РБК не удался: {resp[:200]}")
+        self.save_session()
         return self
+
+    def has_session(self, min_left_s=3600):
+        """Есть ли живая cash_session, которой хватит ещё хотя бы на час."""
+        now = time.time()
+        return any(c.name == "cash_session" and (c.expires is None or c.expires - now > min_left_s)
+                   for c in self.jar)
+
+    def save_session(self):
+        # не save(): save — это сохранение пакета котировок ниже (на этом споткнулись 30.11)
+        if self.cookie_file:
+            Path(self.cookie_file).parent.mkdir(parents=True, exist_ok=True)
+            self.jar.save(ignore_discard=True)
+            Path(self.cookie_file).chmod(0o600)
+
+    def ensure(self):
+        """Вход только если сохранённой сессии нет или она скоро кончится."""
+        return self if self.has_session() else self.login()
 
     def package(self, bank_id):
         """Текущий пакет отделения: запущен ли, packet_id, время автостопа, строки котировок."""
         t = self._get(f"{PRIVATE}package_info_html_fragment/{bank_id}/")
+        if 'stop_time"' not in t and 'id="currency_data"' not in t:
+            raise NotLoggedIn(f"кабинет РБК не отдал пакет {bank_id}: сессия истекла")
         running = "<script>mask_controls_when_package_starts_success();</script>" in t
         m = re.search(r'stop_time">[^<]*<strong>([^<]*)</strong>', t)
         stop_time = m.group(1).strip() if m else None

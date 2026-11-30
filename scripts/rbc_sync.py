@@ -42,11 +42,14 @@ MAX_JUMP = 0.08                      # больше 8% за раз — не ве
 MAX_JUMP_MIN_RUB = 0.5               # …но только если это и больше 50 коп.: у тенге 0.15 → 0.10 = 33%
 MORNING_START = datetime.strptime("10:00", "%H:%M").time()
 MIN_WRITE_GAP_S = 180                # не чаще раза в 3 мин на отделение
+CABINET_RECHECK_S = 30 * 60          # устойчивую кассу перечитываем в кабинете раз в 30 мин
 MANUAL_STOP_GRACE_S = 600            # пакет остановили руками — 10 мин не вмешиваемся
 HEARTBEAT_EVERY_S = 25 * 60          # чтобы не гонять пересборку Pages каждые 5 минут
 HISTORY = Path("/root/My-Digital-Brain/Projects/unistream-history/our_rates.csv")
 SYNC_LOG = Path("/root/My-Digital-Brain/Projects/unistream-history/rbc_sync_log.csv")
 STATE = HERE / "state" / "rbc_sync_state.json"
+COOKIES = HERE / "state" / "rbc_cookies.txt"  # сессия кабинета между прогонами (~20 ч), chmod 600
+PAUSE_FILE = HERE / "state" / "PAUSE"         # «стоп-кран»: есть файл — в кабинет РБК не ходим вообще
 STATUS_JS = ROOT / "data" / "rbc_status.json"
 CA = HERE / "certs" / "russian_trusted.pem"   # unistream.ru на сертификате Минцифры
 MSK = timezone(timedelta(hours=3))
@@ -217,6 +220,22 @@ def _fp(rows):
     return "|".join(f"{r['currency_id']}:{r['summa']}:{fmt(r['bid'] or 0)}:{fmt(r['ask'] or 0)}" for r in rows)
 
 
+def uni_fp(num, our, state):
+    """Отпечаток курсов кассы на сайте (вместе с отметками отката) — сменился ли курс."""
+    rb = state.get("rollback_at", {})
+    return json.dumps(sorted((c, r.get("buyRate"), r.get("sellRate"), r.get("lastUpdated"), rb.get(f"{num}:{c}"))
+                             for c, r in our.items()))
+
+
+def need_cabinet(st, ufp):
+    """Кабинет читаем, только если есть зачем: курс на сайте сменился, касса не в устойчивом
+    состоянии (выключена, ждёт, была ошибка) или с прошлого чтения прошло больше 30 минут —
+    чтобы заметить ручную правку в кабинете. Иначе 15 (а потом 100) касс каждые 5 минут."""
+    if st.get("uni_fp") != ufp or not st.get("settled") or not st.get("read_at"):
+        return True
+    return (datetime.now(timezone.utc) - datetime.fromisoformat(st["read_at"])).total_seconds() > CABINET_RECHECK_S
+
+
 def changed_on_site(last_updated, rollback_at=None):
     """Когда валюта сменилась на сайте: lastUpdated или момент, когда мы увидели откат."""
     t = datetime.fromisoformat(last_updated)
@@ -254,6 +273,13 @@ def sync_branch(cab, num, rbc_id, our, state):
                               .astimezone(timezone.utc).isoformat(timespec="seconds"))
             except (TypeError, ValueError):
                 pass
+        elif "cab_fp" in st:
+            # кабинет теперь читаем не каждые 5 минут, и ручную правку можем увидеть с опозданием
+            # до 30 мин. Если публичная карточка сменилась раньше (её смотрим каждый прогон) —
+            # это и есть момент правки, иначе её «омолодим» и не пустим более ранний курс сайта
+            since = (state.get("pub", {}).get(num) or {}).get("since")
+            if since and st.get("read_at") and st["read_at"] < since < changed_at:
+                changed_at = since
         st["cab_fp"], st["cab_changed_at"] = fp, changed_at
     cab_at = datetime.fromisoformat(st["cab_changed_at"])
     info["cab_changed_at"] = st["cab_changed_at"]
@@ -432,18 +458,43 @@ def main():
 
     sync_info, failures = {}, []
     cab = None
+    paused = PAUSE_FILE.exists()
+    if paused:
+        log(f"автообновление РБК на паузе ({PAUSE_FILE}): кабинет не трогаем")
+    reads = 0
     for num in sorted(SYNC):
         if num not in rates or num not in ids:
             failures.append(f"№{num}: нет курса Юнистрима или id РБК")
             continue
+        st = state.setdefault("sync", {}).setdefault(num, {})
+        if paused:
+            sync_info[num] = {**st.get("last_info", {}), "paused": True}
+            continue
+        ufp = uni_fp(num, rates[num], state)
+        if not need_cabinet(st, ufp):
+            sync_info[num] = st.get("last_info", {})
+            continue
         try:
-            cab = cab or rbc.Cabinet().login()
-            sync_info[num] = sync_branch(cab, num, ids[num], rates[num], state)
+            cab = cab or rbc.Cabinet(cookie_file=COOKIES).ensure()
+            try:
+                info = sync_branch(cab, num, ids[num], rates[num], state)
+            except rbc.NotLoggedIn:
+                log("сессия РБК истекла раньше срока — вхожу заново")
+                cab.login()
+                info = sync_branch(cab, num, ids[num], rates[num], state)
+            reads += 1
+            sync_info[num] = info
+            st["uni_fp"], st["read_at"], st["last_info"] = ufp, now_iso(), info
+            st["settled"] = bool(info.get("running") and (info.get("in_sync") or info.get("manual"))
+                                 and "недавно" not in (info.get("note") or ""))
         except Exception as e:          # noqa: BLE001
             failures.append(f"{type(e).__name__}: {e}")
+            st["settled"] = False
             sync_info[num] = {"error": f"{type(e).__name__}: {str(e)[:200]}",
-                              "last_write": state.get("sync", {}).get(num, {}).get("last_write")}
+                              "last_write": st.get("last_write")}
             log(traceback.format_exc()[-600:])
+    if not paused:
+        log(f"кабинет: прочитано касс {reads} из {len(SYNC)}")
 
     # снимок после записи: РБК публикует раз в минуту, так что свежая запись может
     # проявиться только в следующем прогоне — браузер даёт на это 15 минут

@@ -789,7 +789,7 @@ function rbcBlock(b) {
   const s = RBC.branches[b.num];
   if (!s) return `<div class="rbc rbc-wait">РБК: этого отделения нет в кабинете РБК</div>`;
   const auto = RBC.sync && RBC.sync[b.num];
-  const autoTxt = auto ? " · обновляется автоматически" : "";
+  const autoTxt = auto ? (auto.paused ? " · автообновление на паузе, курсы ставятся вручную" : " · обновляется автоматически") : "";
   const hb = new Date(RBC.heartbeat);
   // проверка идёт 8:30–22:00 МСК (валютные операции банка); пульс ждём с 9:15 до 22:00
   const [mh, mm] = new Date().toLocaleTimeString("en-GB", { timeZone: "Europe/Moscow", hour: "2-digit", minute: "2-digit", hour12: false }).split(":").map(Number);
@@ -819,7 +819,7 @@ function rbcBlock(b) {
     return `<div class="rbc rbc-warn">На РБК курс поменяли в ${hm(new Date(rbcAt))}, позже, чем на сайте Юнистрима (${hm(new Date(newest))}). Проверь, какой верный: сайт или ${link}<span class="rbc-sub">${list}</span></div>`;
   const lateMin = (Date.now() - newest) / 60000;
   if (lateMin < RBC_LATE_MIN)
-    return `<div class="rbc rbc-wait">РБК: ждём обновления${auto ? ", скрипт перенесёт сам" : ""}<span class="rbc-sub">${list}</span></div>`;
+    return `<div class="rbc rbc-wait">РБК: ждём обновления${auto && !auto.paused ? ", скрипт перенесёт сам" : ""}<span class="rbc-sub">${list}</span></div>`;
   return `<div class="rbc rbc-bad">РБК и сайт расходятся уже ${age(lateMin)}: проверь и поправь в ${link}<span class="rbc-sub">${list}</span>${missTxt}</div>`;
 }
 
