@@ -474,7 +474,7 @@
    "rbc_id": 104025
   }
  },
- "heartbeat": "2026-12-03T12:10:25+00:00",
+ "heartbeat": "2026-12-03T12:25:22+00:00",
  "sync": {
   "011": {
    "cab_changed_at": "2026-12-03T09:50:27+00:00",
@@ -595,21 +595,19 @@
    "stop_time": "03.12.2026 22:00"
   },
   "286": {
-   "cab_changed_at": "2026-12-03T11:32:53+00:00",
+   "cab_changed_at": "2026-12-03T06:39:41+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 83.30/84.60 → 83.30/84.70; USD от 10001: 83.40/84.50 → 83.40/84.60",
    "last_write": "2026-12-03T11:50:30+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "03.12.2026 21:00"
   },
   "295": {
-   "cab_changed_at": "2026-12-03T09:55:20+00:00",
+   "cab_changed_at": "2026-12-03T11:41:49+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 83.40/84.59 → 83.60/84.59",
    "last_write": "2026-12-03T11:50:31+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "03.12.2026 22:30"
