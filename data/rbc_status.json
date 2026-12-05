@@ -474,13 +474,13 @@
    "rbc_id": 104025
   }
  },
- "heartbeat": "2026-12-05T15:55:21+00:00",
+ "heartbeat": "2026-12-05T16:05:25+00:00",
  "sync": {
   "011": {
-   "cab_changed_at": "2026-12-04T13:41:03+00:00",
+   "cab_changed_at": "2026-12-05T15:42:11+00:00",
    "in_sync": true,
-   "last_result": "ok: USD: 83.75/84.80 → 83.75/84.75",
-   "last_write": "2026-12-05T15:50:21+00:00",
+   "last_result": "ok: USD: 83.75/84.75 → 83.75/84.80",
+   "last_write": "2026-12-05T16:05:24+00:00",
    "note": null,
    "pending": [],
    "running": true,
