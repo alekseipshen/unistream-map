@@ -482,14 +482,13 @@
    "rbc_id": 104025
   }
  },
- "heartbeat": "2026-12-08T09:40:33+00:00",
+ "heartbeat": "2026-12-08T10:10:21+00:00",
  "sync": {
   "011": {
-   "cab_changed_at": "2026-12-08T08:09:08+00:00",
+   "cab_changed_at": "2026-12-08T09:16:59+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 84.30/85.39 → 84.35/85.35",
    "last_write": "2026-12-08T09:35:21+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "08.12.2026 22:00"
@@ -531,11 +530,10 @@
    "stop_time": "08.12.2026 21:30"
   },
   "189": {
-   "cab_changed_at": "2026-12-08T07:55:12+00:00",
+   "cab_changed_at": "2026-12-08T09:17:28+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 84.20/85.70 → 84.00/85.50; USD от 3001: 84.30/85.60 → 84.10/85.40",
    "last_write": "2026-12-08T09:35:23+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "08.12.2026 21:30"
@@ -613,11 +611,10 @@
    "stop_time": "08.12.2026 21:00"
   },
   "295": {
-   "cab_changed_at": "2026-12-08T08:09:08+00:00",
+   "cab_changed_at": "2026-12-08T09:18:38+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 84.30/85.39 → 84.45/85.50",
    "last_write": "2026-12-08T09:35:24+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "08.12.2026 22:30"
