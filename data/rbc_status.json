@@ -482,7 +482,7 @@
    "rbc_id": 104025
   }
  },
- "heartbeat": "2026-12-08T13:55:21+00:00",
+ "heartbeat": "2026-12-08T14:05:27+00:00",
  "sync": {
   "011": {
    "cab_changed_at": "2026-12-08T12:42:35+00:00",
@@ -495,41 +495,37 @@
    "stop_time": "08.12.2026 22:00"
   },
   "023": {
-   "cab_changed_at": "2026-12-08T07:55:52+00:00",
+   "cab_changed_at": "2026-12-08T13:19:16+00:00",
    "in_sync": true,
    "last_result": "ok: EUR: 91.10/92.50 → 91.50/93.00; EUR от 10001: 91.20/92.40 → 91.60/92.90",
    "last_write": "2026-12-08T13:35:21+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "08.12.2026 22:00"
   },
   "027": {
-   "cab_changed_at": "2026-12-08T07:55:12+00:00",
+   "cab_changed_at": "2026-12-08T13:20:04+00:00",
    "in_sync": true,
    "last_result": "ok: EUR: 91.00/92.40 → 91.20/92.70; EUR от 10001: 91.10/92.30 → 91.30/92.60",
    "last_write": "2026-12-08T13:35:23+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "08.12.2026 22:00"
   },
   "044": {
-   "cab_changed_at": "2026-12-08T07:55:12+00:00",
+   "cab_changed_at": "2026-12-08T13:19:16+00:00",
    "in_sync": true,
    "last_result": "ok: EUR: 91.00/92.40 → 91.50/93.00; EUR от 10001: 91.10/92.30 → 91.60/92.90",
    "last_write": "2026-12-08T13:35:25+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "08.12.2026 20:30"
   },
   "098": {
-   "cab_changed_at": "2026-12-08T07:55:12+00:00",
+   "cab_changed_at": "2026-12-08T13:20:04+00:00",
    "in_sync": true,
    "last_result": "ok: EUR: 91.00/92.40 → 91.20/92.70; EUR от 10001: 91.10/92.30 → 91.30/92.60",
    "last_write": "2026-12-08T13:35:26+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "08.12.2026 21:30"
@@ -615,11 +611,10 @@
    "stop_time": "08.12.2026 22:00"
   },
   "286": {
-   "cab_changed_at": "2026-12-08T13:19:16+00:00",
+   "cab_changed_at": "2026-12-08T13:40:38+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 84.00/85.40 → 84.00/85.20; USD от 10001: 84.10/85.30 → 84.10/85.10",
    "last_write": "2026-12-08T13:50:24+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "08.12.2026 21:00"
