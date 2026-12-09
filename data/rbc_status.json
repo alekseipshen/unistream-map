@@ -482,7 +482,7 @@
    "rbc_id": 104025
   }
  },
- "heartbeat": "2026-12-09T15:40:24+00:00",
+ "heartbeat": "2026-12-09T16:10:24+00:00",
  "sync": {
   "011": {
    "cab_changed_at": "2026-12-09T14:15:19+00:00",
@@ -494,11 +494,10 @@
    "stop_time": "09.12.2026 22:00"
   },
   "023": {
-   "cab_changed_at": "2026-12-09T10:09:09+00:00",
+   "cab_changed_at": "2026-12-09T15:18:55+00:00",
    "in_sync": true,
    "last_result": "ok: CNY: 12.70/13.00 → 12.60/12.90",
    "last_write": "2026-12-09T15:35:21+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "09.12.2026 22:00"
@@ -513,11 +512,10 @@
    "stop_time": "09.12.2026 22:00"
   },
   "044": {
-   "cab_changed_at": "2026-12-09T10:09:09+00:00",
+   "cab_changed_at": "2026-12-09T15:18:55+00:00",
    "in_sync": true,
    "last_result": "ok: CNY: 12.70/13.00 → 12.60/12.90",
    "last_write": "2026-12-09T15:35:23+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "09.12.2026 20:30"
@@ -532,21 +530,19 @@
    "stop_time": "09.12.2026 21:30"
   },
   "189": {
-   "cab_changed_at": "2026-12-09T10:09:09+00:00",
+   "cab_changed_at": "2026-12-09T15:18:55+00:00",
    "in_sync": true,
    "last_result": "ok: CNY: 12.70/13.00 → 12.60/12.90",
    "last_write": "2026-12-09T15:35:27+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "09.12.2026 21:30"
   },
   "196": {
-   "cab_changed_at": "2026-12-09T12:27:46+00:00",
+   "cab_changed_at": "2026-12-09T15:18:55+00:00",
    "in_sync": true,
    "last_result": "ok: CNY: 12.70/13.00 → 12.60/12.90",
    "last_write": "2026-12-09T15:35:28+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "09.12.2026 21:00"
@@ -561,61 +557,55 @@
    "stop_time": "09.12.2026 21:00"
   },
   "207": {
-   "cab_changed_at": "2026-12-09T10:09:09+00:00",
+   "cab_changed_at": "2026-12-09T15:18:55+00:00",
    "in_sync": true,
    "last_result": "ok: CNY: 12.70/13.00 → 12.60/12.90",
    "last_write": "2026-12-09T15:35:30+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "09.12.2026 21:00"
   },
   "211": {
-   "cab_changed_at": "2026-12-09T10:09:09+00:00",
+   "cab_changed_at": "2026-12-09T15:18:55+00:00",
    "in_sync": true,
    "last_result": "ok: CNY: 12.70/13.00 → 12.60/12.90",
    "last_write": "2026-12-09T15:35:31+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "09.12.2026 22:00"
   },
   "227": {
-   "cab_changed_at": "2026-12-09T12:15:30+00:00",
+   "cab_changed_at": "2026-12-09T15:18:55+00:00",
    "in_sync": true,
    "last_result": "ok: CNY: 12.70/13.00 → 12.60/12.90",
    "last_write": "2026-12-09T15:35:33+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "09.12.2026 22:00"
   },
   "253": {
-   "cab_changed_at": "2026-12-09T10:09:09+00:00",
+   "cab_changed_at": "2026-12-09T15:18:55+00:00",
    "in_sync": true,
    "last_result": "ok: CNY: 12.70/13.00 → 12.60/12.90",
    "last_write": "2026-12-09T15:35:34+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "09.12.2026 20:00"
   },
   "281": {
-   "cab_changed_at": "2026-12-09T10:09:09+00:00",
+   "cab_changed_at": "2026-12-09T15:18:55+00:00",
    "in_sync": true,
    "last_result": "ok: CNY: 12.70/13.00 → 12.60/12.90",
    "last_write": "2026-12-09T15:35:35+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "09.12.2026 22:00"
   },
   "286": {
-   "cab_changed_at": "2026-12-09T15:01:43+00:00",
+   "cab_changed_at": "2026-12-09T15:18:55+00:00",
    "in_sync": true,
    "last_result": "ok: CNY: 12.70/13.00 → 12.60/12.90",
    "last_write": "2026-12-09T15:35:36+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "09.12.2026 21:00"
