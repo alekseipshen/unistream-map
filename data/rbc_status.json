@@ -206,7 +206,18 @@
    "rbc_id": 103188
   },
   "198": {
-   "error": "URLError: <urlopen error _ssl.c:984: The handshake operation timed out>",
+   "active": 1,
+   "changed_at": "2026-12-11T07:10:32+00:00",
+   "q": {
+    "EUR": [
+     90.8,
+     92.2
+    ],
+    "USD": [
+     83.4,
+     84.8
+    ]
+   },
    "rbc_id": 103182
   },
   "207": {
@@ -471,7 +482,7 @@
    "rbc_id": 104025
   }
  },
- "heartbeat": "2026-12-11T12:07:30+00:00",
+ "heartbeat": "2026-12-11T12:12:11+00:00",
  "sync": {
   "011": {
    "cab_changed_at": "2026-12-11T07:58:32+00:00",
