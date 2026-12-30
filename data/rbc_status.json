@@ -482,7 +482,7 @@
    "rbc_id": 104025
   }
  },
- "heartbeat": "2026-12-30T11:10:24+00:00",
+ "heartbeat": "2026-12-30T11:35:38+00:00",
  "sync": {
   "011": {
    "cab_changed_at": "2026-12-30T10:18:31+00:00",
@@ -497,41 +497,37 @@
    "stop_time": "30.12.2026 22:00"
   },
   "023": {
-   "cab_changed_at": "2026-12-30T08:18:21+00:00",
+   "cab_changed_at": "2026-12-30T10:50:12+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 84.00/86.30 → 84.30/86.80; USD от 10001: 84.10/86.20 → 84.40/86.70",
    "last_write": "2026-12-30T11:05:35+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "30.12.2026 22:00"
   },
   "027": {
-   "cab_changed_at": "2026-12-30T08:16:41+00:00",
+   "cab_changed_at": "2026-12-30T10:50:12+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 84.00/86.30 → 84.30/86.80; USD от 10001: 84.10/86.20 → 84.40/86.70",
    "last_write": "2026-12-30T11:05:34+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "30.12.2026 22:00"
   },
   "044": {
-   "cab_changed_at": "2026-12-30T08:18:21+00:00",
+   "cab_changed_at": "2026-12-30T10:50:12+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 84.00/86.30 → 84.30/86.80; USD от 10001: 84.10/86.20 → 84.40/86.70",
    "last_write": "2026-12-30T11:05:30+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "30.12.2026 20:30"
   },
   "098": {
-   "cab_changed_at": "2026-12-30T08:16:41+00:00",
+   "cab_changed_at": "2026-12-30T10:51:08+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 84.00/86.30 → 84.50/87.00; USD от 10001: 84.10/86.20 → 84.60/86.90",
    "last_write": "2026-12-30T11:05:32+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "30.12.2026 21:30"
@@ -557,21 +553,19 @@
    "stop_time": "30.12.2026 21:00"
   },
   "198": {
-   "cab_changed_at": "2026-12-30T08:16:41+00:00",
+   "cab_changed_at": "2026-12-30T10:50:12+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 84.00/86.30 → 84.30/86.80; USD от 3001: 84.10/86.20 → 84.40/86.70",
    "last_write": "2026-12-30T11:05:36+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "30.12.2026 21:00"
   },
   "207": {
-   "cab_changed_at": "2026-12-30T08:18:21+00:00",
+   "cab_changed_at": "2026-12-30T10:51:08+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 84.30/86.50 → 84.50/87.00; USD от 10001: 84.40/86.40 → 84.60/86.90",
    "last_write": "2026-12-30T11:05:37+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "30.12.2026 21:00"
@@ -597,11 +591,10 @@
    "stop_time": "30.12.2026 22:00"
   },
   "253": {
-   "cab_changed_at": "2026-12-30T08:18:21+00:00",
+   "cab_changed_at": "2026-12-30T10:50:12+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 84.00/86.30 → 84.30/86.80; USD от 10001: 84.10/86.20 → 84.40/86.70",
    "last_write": "2026-12-30T11:05:31+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "30.12.2026 20:00"
@@ -617,11 +610,10 @@
    "stop_time": "30.12.2026 22:00"
   },
   "286": {
-   "cab_changed_at": "2026-12-30T10:28:30+00:00",
+   "cab_changed_at": "2026-12-30T10:50:12+00:00",
    "in_sync": true,
    "last_result": "ok: USD: 84.50/87.00 → 84.30/86.80; USD от 10001: 84.60/86.90 → 84.40/86.70",
    "last_write": "2026-12-30T11:05:28+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "30.12.2026 21:00"
