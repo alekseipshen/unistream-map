@@ -377,7 +377,7 @@
    "rbc_id": 104025
   }
  },
- "heartbeat": "2027-01-01T07:40:36+00:00",
+ "heartbeat": "2027-01-01T08:10:27+00:00",
  "sync": {
   "011": {
    "cab_changed_at": "2026-12-30T15:14:31+00:00",
@@ -389,11 +389,10 @@
    "stop_time": "31.12.2026 22:00"
   },
   "023": {
-   "cab_changed_at": "2026-12-31T07:25:26+00:00",
+   "cab_changed_at": "2027-01-01T06:56:27+00:00",
    "in_sync": true,
    "last_result": "ok: запуск пакета; курсы те же",
    "last_write": "2027-01-01T07:35:30+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "01.01.2027 22:00"
@@ -408,11 +407,10 @@
    "stop_time": "31.12.2026 22:00"
   },
   "044": {
-   "cab_changed_at": "2026-12-31T07:25:26+00:00",
+   "cab_changed_at": "2027-01-01T06:56:27+00:00",
    "in_sync": true,
    "last_result": "ok: запуск пакета; курсы те же",
    "last_write": "2027-01-01T07:35:25+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "01.01.2027 20:30"
@@ -427,21 +425,19 @@
    "stop_time": "31.12.2026 21:30"
   },
   "189": {
-   "cab_changed_at": "2026-12-31T07:24:47+00:00",
+   "cab_changed_at": "2027-01-01T06:56:27+00:00",
    "in_sync": true,
    "last_result": "ok: запуск пакета; курсы те же",
    "last_write": "2027-01-01T07:35:33+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "01.01.2027 21:30"
   },
   "196": {
-   "cab_changed_at": "2026-12-31T07:24:47+00:00",
+   "cab_changed_at": "2027-01-01T06:56:27+00:00",
    "in_sync": true,
    "last_result": "ok: запуск пакета; курсы те же",
    "last_write": "2027-01-01T07:35:27+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "01.01.2027 21:00"
@@ -456,61 +452,55 @@
    "stop_time": "31.12.2026 21:00"
   },
   "207": {
-   "cab_changed_at": "2026-12-31T07:24:47+00:00",
+   "cab_changed_at": "2027-01-01T06:56:27+00:00",
    "in_sync": true,
    "last_result": "ok: запуск пакета; курсы те же",
    "last_write": "2027-01-01T07:35:34+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "01.01.2027 21:00"
   },
   "211": {
-   "cab_changed_at": "2026-12-31T07:24:47+00:00",
+   "cab_changed_at": "2027-01-01T06:56:27+00:00",
    "in_sync": true,
    "last_result": "ok: запуск пакета; курсы те же",
    "last_write": "2027-01-01T07:35:31+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "01.01.2027 22:00"
   },
   "227": {
-   "cab_changed_at": "2026-12-31T07:24:47+00:00",
+   "cab_changed_at": "2027-01-01T06:56:27+00:00",
    "in_sync": true,
    "last_result": "ok: запуск пакета; курсы те же",
    "last_write": "2027-01-01T07:35:28+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "01.01.2027 22:00"
   },
   "253": {
-   "cab_changed_at": "2026-12-31T07:24:47+00:00",
+   "cab_changed_at": "2027-01-01T06:56:27+00:00",
    "in_sync": true,
    "last_result": "ok: запуск пакета; курсы те же",
    "last_write": "2027-01-01T07:35:24+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "01.01.2027 20:00"
   },
   "281": {
-   "cab_changed_at": "2026-12-31T07:24:47+00:00",
+   "cab_changed_at": "2027-01-01T06:56:27+00:00",
    "in_sync": true,
    "last_result": "ok: запуск пакета; курсы те же",
    "last_write": "2027-01-01T07:35:29+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "01.01.2027 22:00"
   },
   "286": {
-   "cab_changed_at": "2026-12-31T07:24:47+00:00",
+   "cab_changed_at": "2027-01-01T06:56:27+00:00",
    "in_sync": true,
    "last_result": "ok: запуск пакета; курсы те же",
    "last_write": "2027-01-01T07:35:35+00:00",
-   "note": null,
    "pending": [],
    "running": true,
    "stop_time": "01.01.2027 21:00"
